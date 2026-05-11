@@ -1,0 +1,29 @@
+Run server:
+uvicorn main:app --reload
+
+1) Text query (English)
+curl -X POST "http://127.0.0.1:8000/text-query" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"query\":\"I got a consumer complaint about a defective product. What should I do?\",\"language\":\"english\",\"synthesize_speech\":false}"
+
+2) Text query (Tamil)
+curl -X POST "http://127.0.0.1:8000/text-query" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"query\":\"எனக்கு தவறான பொருள் கொடுத்துள்ளனர். நான் என்ன செய்யலாம்?\",\"language\":\"tamil\",\"synthesize_speech\":false}"
+
+3) Voice query
+curl -X POST "http://127.0.0.1:8000/voice-query?language=english&synthesize_speech=false" ^
+  -H "accept: application/json" ^
+  -H "Content-Type: multipart/form-data" ^
+  -F "file=@data/sample_docs/sample_voice.wav"
+
+4) Document query (image or pdf)
+curl -X POST "http://127.0.0.1:8000/document-query?language=english&synthesize_speech=false" ^
+  -H "accept: application/json" ^
+  -H "Content-Type: multipart/form-data" ^
+  -F "file=@data/sample_docs/sample_doc.png"
+
+Notes:
+- Install Tesseract OCR and add it to system PATH.
+- For PDF OCR on Windows, install Poppler and add its bin folder to PATH.
+- Add OPENAI_API_KEY in environment before starting server.

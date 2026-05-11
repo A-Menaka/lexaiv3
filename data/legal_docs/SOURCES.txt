@@ -1,0 +1,24 @@
+Where to get Indian statute text for this folder
+================================================
+
+LexAI reads every *.txt and *.md file under data/legal_docs/ (any subfolder).
+This file is named SOURCES.txt so it is not indexed as law text.
+
+There is no single public bulk file for "all laws" in one download. Typical sources:
+
+- India Code (central Acts and many rules): https://www.indiacode.nic.in/
+- Gazette of India and state gazettes for notifications and state Acts.
+- State legislative portals for Acts not on India Code.
+
+Workflow:
+
+1. Obtain official text (HTML/PDF) from the above.
+2. Convert to plain UTF-8 text (one Act per file is easier to maintain).
+3. Save under data/legal_docs/ e.g. data/legal_docs/central/ipc_1860.txt
+4. Restart the API. The first run embeds chunks; later runs load
+   data/.legal_index_cache/ unless files change.
+5. To force a full re-embed: set environment variable LEXAI_FORCE_REBUILD_INDEX=1
+
+Scope note: "All laws" includes hundreds of central Acts, thousands of state Acts,
+rules, and frequent amendments. Plan storage, review licensing for third-party
+corpora, and keep your corpus updated over time.
